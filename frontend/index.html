@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MINDMATE | Cognitive Care Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader" class="loader"><div class="loader-card"><div class="brain">🧠</div><h1>MINDMATE</h1><p>Your Cognitive Care Companion</p><div class="loader-line"><span></span></div><small>Preparing your personalized space...</small></div></div>
+
+<div id="toast"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-icon">🧠</div><div><b>MINDMATE</b><span>Cognitive Care</span></div></div>
+  <div class="mode">● PATIENT MODE</div>
+  <nav>
+    <button class="nav active" onclick="showPage('overview',this)">⌂ <span>Overview</span></button>
+    <button class="nav" onclick="showPage('games',this)">🎮 <span>Cognitive Games</span></button>
+    <button class="nav" onclick="showPage('memory',this)">📖 <span>Memory Book</span></button>
+    <button class="nav" onclick="showPage('progress',this)">📊 <span>My Progress</span></button>
+    <button class="nav" onclick="showPage('coach',this)">🤖 <span>AI Coach</span></button>
+    <button class="nav" onclick="showPage('care',this)">☀ <span>Daily Care</span></button>
+    <button class="nav" onclick="showPage('caregiver',this)">👨‍👩‍👧 <span>Caregiver</span></button>
+    <button class="nav" onclick="showPage('profile',this)">⚙ <span>My Profile</span></button>
+  </nav>
+  <div class="sidebar-bottom">
+    <button onclick="toggleTheme()">🌙 <span>Dark / Light</span></button>
+    <button onclick="openVoice()">🎙️ <span>Voice Assistant</span></button>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+  <div class="search"><span>⌕</span><input id="search" placeholder="Search games, memories, care..." oninput="searchApp(this.value)"></div>
+  <div class="top-actions">
+    <span class="date" id="today"></span>
+    <button class="icon-btn" onclick="openVoice()" title="Open Voice Assistant">🎙️</button>
+    <div class="avatar" id="topAvatar" onclick="showPage('profile')" title="Open My Profile">K</div>
+  </div>
+</header>
+
+<section id="overview" class="page active">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">PERSONALIZED COGNITIVE WELLNESS</span>
+      <h1>Good to see you, <em id="heroUserName">Komal.</em> 👋</h1>
+      <p id="recommendation">A few minutes of focused practice can make your day feel more organized.</p>
+      <div class="hero-actions">
+        <button class="primary" onclick="showPage('games')">Start today's practice →</button>
+        <button class="ghost" onclick="openVoice()">Talk to MINDMATE 🎙️</button>
+      </div>
+    </div>
+    <div class="score-orb">
+      <div class="orb-ring"></div>
+      <strong id="score">78</strong>
+      <span>COGNITIVE<br>SCORE</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>🎯</span><div><b id="activities">0</b><small>Activities today</small></div></div>
+    <div class="stat"><span>🔥</span><div><b id="streak">1</b><small>Day streak</small></div></div>
+    <div class="stat"><span>⭐</span><div><b id="points">120</b><small>Total points</small></div></div>
+    <div class="stat"><span>😊</span><div><b id="moodText">Calm</b><small>Today's mood</small></div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head"><div><span class="eyebrow">DAILY CHECK-IN</span><h2>How are you feeling?</h2></div></div>
+      <div class="moods">
+        <button onclick="setMood('Happy','😊')">😊<small>Happy</small></button>
+        <button onclick="setMood('Calm','😌')">😌<small>Calm</small></button>
+        <button onclick="setMood('Okay','🙂')">🙂<small>Okay</small></button>
+        <button onclick="setMood('Tired','😴')">😴<small>Tired</small></button>
+        <button onclick="setMood('Low','😔')">😔<small>Low</small></button>
+      </div>
+    </div>
+    <div class="panel ai-card">
+      <span class="eyebrow">MINDMATE INSIGHT</span>
+      <h2 id="insight">Small steps, consistent practice.</h2>
+      <p id="insightText">Try Visual Memory today and record one meaningful memory afterward.</p>
+      <button class="text-btn" onclick="showPage('coach')">Open AI Coach →</button>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div><span class="eyebrow">QUICK PRACTICE</span><h2>Recommended for you</h2></div>
+    <button class="text-btn" onclick="showPage('games')">View all →</button>
+  </div>
+  <div class="game-row">
+    <article class="game-card featured" onclick="startGame('memory')">
+      <div class="game-icon">🧩</div>
+      <span>MEMORY</span>
+      <h3>Visual Memory</h3>
+      <p>Remember the highlighted pattern.</p>
+      <button type="button">Play • +20 pts</button>
+    </article>
+    <article class="game-card" onclick="startGame('number')">
+      <div class="game-icon">🔢</div>
+      <span>FOCUS</span>
+      <h3>Number Recall</h3>
+      <p>Hold a number sequence in mind.</p>
+      <button type="button">Play • +20 pts</button>
+    </article>
+    <article class="game-card" onclick="startGame('sequence')">
+      <div class="game-icon">🔷</div>
+      <span>LOGIC</span>
+      <h3>Pattern Sequence</h3>
+      <p>Find the missing pattern.</p>
+      <button type="button">Play • +20 pts</button>
+    </article>
+  </div>
+</section>
+
+<section id="games" class="page">
+  <div class="page-title">
+    <div>
+      <span class="eyebrow">BRAIN GYM</span>
+      <h1>Cognitive Games</h1>
+      <p>Interactive, friendly activities for memory, attention and reasoning. Click any game to start playing!</p>
+    </div>
+    <div class="badge">🏆 Daily challenge active</div>
+  </div>
+  <div class="games-grid">
+    <article class="game-card large" onclick="startGame('memory')">
+      <div class="game-icon">🧩</div>
+      <span>MEMORY</span>
+      <h2>Visual Memory</h2>
+      <p>Remember where the glowing tiles appeared on the grid.</p>
+      <button class="primary" type="button">Play Now →</button>
+    </article>
+    <article class="game-card large" onclick="startGame('number')">
+      <div class="game-icon">🔢</div>
+      <span>FOCUS & RECALL</span>
+      <h2>Number Recall</h2>
+      <p>Study the digit sequence and reproduce it from memory.</p>
+      <button class="primary" type="button">Play Now →</button>
+    </article>
+    <article class="game-card large" onclick="startGame('sequence')">
+      <div class="game-icon">🔷</div>
+      <span>LOGICAL REASONING</span>
+      <h2>Pattern Sequence</h2>
+      <p>Observe the series and select the logical next item.</p>
+      <button class="primary" type="button">Play Now →</button>
+    </article>
+    <article class="game-card large" onclick="startGame('words')">
+      <div class="game-icon">📝</div>
+      <span>VERBAL RECALL</span>
+      <h2>Word Recall</h2>
+      <p>Memorize everyday words shown briefly, then identify them.</p>
+      <button class="primary" type="button">Play Now →</button>
+    </article>
+    <article class="game-card large" onclick="startGame('objects')">
+      <div class="game-icon">🔎</div>
+      <span>ATTENTION & LOGIC</span>
+      <h2>Object Recognition</h2>
+      <p>Identify familiar everyday objects from riddles and visual clues.</p>
+      <button class="primary" type="button">Play Now →</button>
+    </article>
+  </div>
+</section>
+
+<section id="memory" class="page">
+  <div class="page-title">
+    <div>
+      <span class="eyebrow">PERSONAL SPACE</span>
+      <h1>Memory Book</h1>
+      <p>Keep meaningful moments, people and thoughts in one simple place.</p>
+    </div>
+    <button class="primary" onclick="openMemory()">+ Add memory</button>
+  </div>
+  <div id="memoryList" class="memory-grid"></div>
+</section>
+
+<section id="progress" class="page">
+  <div class="page-title">
+    <div>
+      <span class="eyebrow">YOUR JOURNEY</span>
+      <h1>My Progress</h1>
+      <p>Track activity trends without turning wellness into a stressful test.</p>
+    </div>
+  </div>
+  <div class="progress-grid">
+    <div class="panel">
+      <span class="eyebrow">COGNITIVE SCORE</span>
+      <div class="big-score" id="bigScore">78</div>
+      <div class="progress"><span id="scoreBar" style="width: 78%;"></span></div>
+      <p style="margin-top:10px;">Personal wellness metric updated with each game session.</p>
+    </div>
+    <div class="panel">
+      <span class="eyebrow">SKILL AREAS</span>
+      <div class="skill"><span>Memory</span><b>84%</b><div><i style="width:84%"></i></div></div>
+      <div class="skill"><span>Attention</span><b>78%</b><div><i style="width:78%"></i></div></div>
+      <div class="skill"><span>Reasoning</span><b>81%</b><div><i style="width:81%"></i></div></div>
+      <div class="skill"><span>Recall</span><b>75%</b><div><i style="width:75%"></i></div></div>
+    </div>
+  </div>
+  <div class="panel">
+    <span class="eyebrow">ACTIVITY HISTORY</span>
+    <div id="history" class="history"></div>
+  </div>
+</section>
+
+<section id="coach" class="page">
+  <div class="coach-hero">
+    <div class="coach-orb">🤖</div>
+    <div>
+      <span class="eyebrow">MINDMATE COACH</span>
+      <h1>A calm guide for your day.</h1>
+      <p>Suggestions are generated from your local activity, time of day and mood data.</p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="panel adaptive-panel">
+      <div class="adaptive-head">
+        <div><span class="eyebrow">ADAPTIVE MISSION ENGINE</span><h2>Your NeuroSync Plan</h2></div>
+        <div class="readiness-ring"><b id="adaptiveReadiness">--</b><span>readiness</span></div>
+      </div>
+      <h3 id="adaptiveLabel">Calibrating your pace…</h3>
+      <p id="coachText">Your plan adapts to recent game performance and mood check-ins.</p>
+      <p class="adaptive-meta" id="adaptiveMeta">Generate a plan to personalize today's difficulty and routine.</p>
+      <div id="adaptiveMissions" class="adaptive-missions"></div>
+      <button class="primary" onclick="generateCoach()">⚡ Recalibrate my mission</button>
+      <small class="adaptive-disclaimer" id="adaptiveDisclaimer">Wellness guidance only — not a medical assessment.</small>
+    </div>
+    <div class="panel">
+      <h2>Try saying...</h2>
+      <div class="suggestions">
+        <button onclick="speakText('Start a memory game')">“Start a memory game” 🔊</button>
+        <button onclick="speakText('How am I doing today?')">“How am I doing today?” 🔊</button>
+        <button onclick="speakText('Open my memories')">“Open my memories” 🔊</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="care" class="page">
+  <div class="page-title">
+    <div>
+      <span class="eyebrow">ROUTINE</span>
+      <h1>Daily Care</h1>
+      <p>Simple routines for hydration, movement, rest and connection.</p>
+    </div>
+    <button class="primary" onclick="addReminder()">+ Reminder</button>
+  </div>
+  <div id="routineList" class="routine-list"></div>
+</section>
+
+<section id="caregiver" class="page">
+  <div class="page-title">
+    <div>
+      <span class="eyebrow">SHARED CARE</span>
+      <h1>Caregiver Dashboard</h1>
+      <p>A simple view for supportive check-ins and notes.</p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <span class="eyebrow">TODAY</span>
+      <h2>Care summary</h2>
+      <div class="care-summary">
+        <div><b id="careActivity">0</b><span>activities completed</span></div>
+        <div><b id="careMood">Calm</b><span>reported mood</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Caregiver note</h2>
+      <textarea id="careNote" placeholder="Write a supportive note..."></textarea>
+      <button class="primary" onclick="saveNote()">Save note</button>
+      <div id="notes" style="margin-top:15px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENHANCED MY PROFILE & DP SECTION -->
+<section id="profile" class="page">
+  <div class="page-title">
+    <div>
+      <span class="eyebrow">PROFILE & SETTINGS</span>
+      <h1>My Profile</h1>
+      <p>Personalize your name, profile picture (DP), details and companion settings.</p>
+    </div>
+  </div>
+
+  <div class="profile-card profile-card-enhanced">
+    <div class="profile-avatar-wrap">
+      <div class="profile-avatar" id="profileAvatarDisplay">K</div>
+      <button class="dp-edit-badge" onclick="openDpModal()" title="Change Profile Picture / DP">📷 Change DP</button>
+    </div>
+    <div class="profile-info-block">
+      <div class="profile-title-row">
+        <h2 id="profileCardName">Komal</h2>
+        <span class="profile-badge">Active Member</span>
+      </div>
+      <p id="profileCardBio">BCA Student • MINDMATE cognitive companion profile</p>
+      <div class="profile-meta-tags">
+        <span id="profileCardEmail">📧 komal@mindmate.app</span>
+        <span id="profileCardContact">📞 Emergency: +91 98765 43210</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top: 24px;">
+    <div class="panel">
+      <div class="panel-head">
+        <div><span class="eyebrow">EDIT DETAILS</span><h2>Edit Profile Information</h2></div>
+      </div>
+      <form id="profileForm" onsubmit="saveProfileForm(event)" class="profile-form">
+        <div class="form-group">
+          <label for="profileNameInput">Full Name</label>
+          <input type="text" id="profileNameInput" required placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label for="profileBioInput">Headline / Bio</label>
+          <input type="text" id="profileBioInput" placeholder="e.g. BCA Student, Cognitive Health Explorer">
+        </div>
+        <div class="form-group">
+          <label for="profileEmailInput">Email Address</label>
+          <input type="email" id="profileEmailInput" required placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label for="profilePhoneInput">Personal Phone Number</label>
+          <input type="tel" id="profilePhoneInput" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label for="profileContactInput">Caregiver / Emergency Contact</label>
+          <input type="text" id="profileContactInput" placeholder="Parent / Caregiver (+91 98765 43210)">
+        </div>
+        <div class="form-group">
+          <label for="profileAgeInput">Age</label>
+          <input type="number" id="profileAgeInput" min="10" max="110" placeholder="21">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary">💾 Save Profile Changes</button>
+          <button type="button" class="ghost" onclick="loadProfileData()">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div><span class="eyebrow">PREFERENCES</span><h2>Companion Settings</h2></div>
+      </div>
+      <div class="settings">
+        <label>
+          <span>Large text / comfort mode</span>
+          <input type="checkbox" id="comfortModeCheck" onchange="toggleComfort(this)">
+        </label>
+        <label>
+          <span>Motion & visual effects</span>
+          <input type="checkbox" id="motionEffectsCheck" checked onchange="toggleMotion(this)">
+        </label>
+        <label>
+          <span>Voice replies (Text-to-Speech)</span>
+          <input id="voiceReplies" type="checkbox" checked onchange="toggleVoiceReplies(this)">
+        </label>
+      </div>
+
+      <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid var(--line);">
+        <span class="eyebrow">QUICK DP SELECTION</span>
+        <p style="font-size: 13px; color: var(--muted); margin: 6px 0 12px;">Choose an instant avatar or upload your own:</p>
+        <div class="avatar-quick-row">
+          <button type="button" class="avatar-chip" onclick="quickSelectAvatar('🧠')">🧠</button>
+          <button type="button" class="avatar-chip" onclick="quickSelectAvatar('🌸')">🌸</button>
+          <button type="button" class="avatar-chip" onclick="quickSelectAvatar('🦊')">🦊</button>
+          <button type="button" class="avatar-chip" onclick="quickSelectAvatar('🦉')">🦉</button>
+          <button type="button" class="avatar-chip" onclick="quickSelectAvatar('🚀')">🚀</button>
+          <button type="button" class="avatar-chip" onclick="openDpModal()">+ More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- COGNITIVE GAME MODAL -->
+<div class="modal" id="gameModal">
+  <div class="modal-box game-modal-box">
+    <button class="close" onclick="closeModal('gameModal')" title="Close game">×</button>
+    <div class="game-header">
+      <div>
+        <span class="eyebrow" id="gameCategory">COGNITIVE ACTIVITY</span>
+        <h2 id="gameTitle">Visual Memory</h2>
+        <p id="gameInstructions">Memorize the highlighted tiles and tap them when hidden.</p>
+      </div>
+      <div class="game-status-pill">
+        <span id="gameLevelPill">Level 1</span>
+        <span id="gamePointsPill">0 pts</span>
+      </div>
+    </div>
+    <div id="gameContent" class="game-content"></div>
+  </div>
+</div>
+
+<!-- VOICE ASSISTANT MODAL -->
+<div class="modal" id="voiceModal">
+  <div class="modal-box voice-box">
+    <button class="close" onclick="closeModal('voiceModal')">×</button>
+    <div class="voice-orb" id="voiceOrb" onclick="listen()" title="Tap to speak">🎙️</div>
+    <h2>Talk to MINDMATE</h2>
+    <p id="voiceStatus">Tap the microphone and speak your request.</p>
+    <button class="mic" id="micBtn" onclick="listen()" title="Microphone">●</button>
+    <div class="voice-input">
+      <input id="voiceText" placeholder="Or type your request (e.g. 'Play visual memory', 'Score')...">
+      <button class="primary" onclick="askText()">Ask</button>
+    </div>
+    <div class="voice-quick-links">
+      <span style="font-size: 11px; color: var(--muted); display: block; margin-bottom: 6px;">Quick commands:</span>
+      <button type="button" onclick="executeVoiceCommand('play memory')">“Play Visual Memory”</button>
+      <button type="button" onclick="executeVoiceCommand('play number')">“Play Number Recall”</button>
+      <button type="button" onclick="executeVoiceCommand('score')">“What is my score?”</button>
+      <button type="button" onclick="executeVoiceCommand('profile')">“Open profile”</button>
+    </div>
+    <small style="display:block; margin-top: 14px;">Voice input uses your browser microphone with SpeechRecognition.</small>
+  </div>
+</div>
+
+<!-- DP / PROFILE PICTURE CHANGE MODAL -->
+<div class="modal" id="dpModal">
+  <div class="modal-box dp-modal-box">
+    <button class="close" onclick="closeModal('dpModal')">×</button>
+    <span class="eyebrow">CUSTOMIZE AVATAR</span>
+    <h2>Change Profile Picture (DP)</h2>
+    <p style="color: var(--muted); margin-bottom: 20px;">Upload an image from your computer or pick a curated avatar icon.</p>
+    
+    <div class="dp-preview-card">
+      <div class="profile-avatar dp-modal-preview" id="dpModalPreview">K</div>
+      <div>
+        <h3 id="dpPreviewName">Komal</h3>
+        <small style="color: var(--muted)">Live preview of your companion avatar</small>
+      </div>
+    </div>
+
+    <div class="dp-actions-section">
+      <input type="file" id="dpFileInput" accept="image/*" onchange="handleDpUpload(event)" style="display:none">
+      <button class="primary" onclick="document.getElementById('dpFileInput').click()">
+        📁 Upload Image From Device
+      </button>
+      <button class="ghost" onclick="resetDp()">
+        ↺ Reset to Letter Badge
+      </button>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <span class="eyebrow">CHOOSE AVATAR PRESET</span>
+      <div class="dp-presets-grid">
+        <button type="button" class="preset-btn" onclick="selectPresetAvatar('🧠')">🧠<small>Brainy</small></button>
+        <button type="button" class="preset-btn" onclick="selectPresetAvatar('🌸')">🌸<small>Lotus</small></button>
+        <button type="button" class="preset-btn" onclick="selectPresetAvatar('🦊')">🦊<small>Clever Fox</small></button>
+        <button type="button" class="preset-btn" onclick="selectPresetAvatar('🦉')">🦉<small>Wise Owl</small></button>
+        <button type="button" class="preset-btn" onclick="selectPresetAvatar('🚀')">🚀<small>Explorer</small></button>
+        <button type="button" class="preset-btn" onclick="selectPresetAvatar('🎨')">🎨<small>Artist</small></button>
+        <button type="button" class="preset-btn" onclick="selectPresetAvatar('🧘')">🧘<small>Mindful</small></button>
+        <button type="button" class="preset-btn" onclick="selectPresetAvatar('🦸')">🦸<small>Hero</small></button>
+        <button type="button" class="preset-btn" onclick="selectPresetAvatar('🐱')">🐱<small>Cozy</small></button>
+        <button type="button" class="preset-btn" onclick="selectPresetAvatar('🌿')">🌿<small>Nature</small></button>
+        <button type="button" class="preset-btn" onclick="selectPresetAvatar('☀️')">☀️<small>Sunny</small></button>
+        <button type="button" class="preset-btn" onclick="selectPresetAvatar('💎')">💎<small>Diamond</small></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEMORY MODAL -->
+<div class="modal" id="memoryModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('memoryModal')">×</button>
+    <span class="eyebrow">MEMORY BOOK</span>
+    <h2>Add a memory</h2>
+    <input id="memTitle" placeholder="Memory title (e.g., Morning tea in the garden)">
+    <textarea id="memText" placeholder="What would you like to remember about this moment?"></textarea>
+    <button class="primary" onclick="saveMemory()">Save memory</button>
+  </div>
+</div>
+
+<!-- REMINDER MODAL -->
+<div class="modal" id="reminderModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('reminderModal')">×</button>
+    <span class="eyebrow">DAILY CARE</span>
+    <h2>Add a Routine Reminder</h2>
+    <input id="reminderTitle" placeholder="What would you like to be reminded of?">
+    <input id="reminderTime" placeholder="Time (e.g., 10:30 AM, Evening)">
+    <button class="primary" onclick="saveReminder()">Save Routine</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

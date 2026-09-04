@@ -1,0 +1,29 @@
+{
+  "name": "MINDMATE - Cognitive Care Companion",
+  "short_name": "MINDMATE",
+  "description": "Your holistic cognitive care companion for mental wellness, memory, music, yoga, and family care.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080817",
+  "theme_color": "#7c5cff",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%237c5cff'/><text y='68' x='50' text-anchor='middle' font-size='55'>🧠</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%237c5cff'/><text y='68' x='50' text-anchor='middle' font-size='55'>🧠</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "health",
+    "lifestyle",
+    "education"
+  ]
+}

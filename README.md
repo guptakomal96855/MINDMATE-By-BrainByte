@@ -71,3 +71,34 @@ MINDMATE is a cognitive wellness prototype, not a medical diagnostic or treatmen
 - **XSS hardening:** user-created memory/reminder text is escaped before rendering.
 
 The Adaptive Mission Engine is for wellness/activity personalization only and does not provide medical diagnosis or treatment.
+
+
+## MINDMATE Complete Feature Upgrade
+
+- Inclusive support for kids, young users, adults and seniors
+- Family and caretaker activity report
+- NGO/community and volunteer concept
+- Profile photo and email editor with browser persistence
+- AI Help Buddy with text + browser voice input
+- Music & Memories mini studio
+- Yoga, breathing and wellness activities
+- Kids Zone
+- Help / trusted-contact workflow
+- Game celebration overlay with dancing, fireworks and confetti
+- Local activity analytics for the family/caretaker demo
+
+## BrainByte Team
+Owners: Komal Gupta, Harsh Khandelwal
+
+Team: Komal Gupta, Harsh Khandelwal, Shalini Jangid, Aarti Maretha, Rohit Goyal, Chandrashekhar.
+
+MINDMATE is designed as an inclusive cognitive wellness and care companion for children, young users, adults and seniors, with family, caretaker and NGO/community support.
+
+
+## BrainByte Fun Upgrade
+- Local SVG illustrations for the main experience zones and Game Arena.
+- Game Arena: 5 rounds, lives, timer, speed bonus, combo multiplier, best score and replay.
+- Winning games trigger the existing MINDMATE celebration layer.
+- Smart reminders: category, time, repeat schedule, quick reminders, snooze, delete, completion and optional browser notifications.
+- Reminder missions include water, yoga, brain games, music and family time.
+- All of the above works in the browser with local storage; backend sync can be connected later.

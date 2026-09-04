@@ -5,6 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MINDMATE | Cognitive Care Companion</title>
   <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="feature-pack.css">
+<link rel="stylesheet" href="fun-upgrade.css">
+
+<style id="mindmate-final-ui">
+.age-zone-wrap{margin:28px 0}
+.age-zone-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.age-zone{position:relative;min-height:175px;padding:22px;border-radius:24px;border:1px solid rgba(255,255,255,.12);overflow:hidden;cursor:pointer;transition:.25s;background:linear-gradient(145deg,rgba(124,92,255,.18),rgba(55,217,211,.08))}
+.age-zone:hover{transform:translateY(-7px);box-shadow:0 18px 45px rgba(0,0,0,.25)}
+.age-zone .zone-icon{font-size:48px}.age-zone h3{margin:9px 0 5px}.age-zone p{opacity:.7;margin:0}
+.zone-orb{position:absolute;width:110px;height:110px;border-radius:50%;right:-30px;bottom:-40px;background:rgba(255,255,255,.08);filter:blur(2px)}
+.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:15px}
+.feature-tile{padding:18px;border-radius:20px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09)}
+.mind-pic{width:100%;height:150px;object-fit:cover;border-radius:18px;margin-bottom:10px}
+.rating{letter-spacing:2px}.rating b{font-size:18px}.ngo-card{padding:18px;border-radius:20px;background:linear-gradient(145deg,rgba(124,92,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.1);margin:10px 0}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.team-member{padding:14px;border-radius:16px;background:rgba(255,255,255,.05);text-align:center}
+.song{display:flex;align-items:center;gap:12px;padding:13px;border-radius:16px;background:rgba(255,255,255,.05);margin:8px 0}.song button{margin-left:auto}
+.zone-modal .modal-card{max-width:850px}
+.playing{animation:playing .9s infinite alternate}@keyframes playing{to{transform:scale(1.04);box-shadow:0 0 35px rgba(124,92,255,.35)}}
+@media(max-width:900px){.age-zone-grid{grid-template-columns:repeat(2,1fr)}.feature-strip,.team-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.age-zone-grid,.feature-strip,.team-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="loader" class="loader"><div class="loader-card"><div class="brain">🧠</div><h1>MINDMATE</h1><p>Your Cognitive Care Companion</p><div class="loader-line"><span></span></div><small>Preparing your personalized space...</small></div></div>
@@ -488,5 +509,67 @@
 </div>
 
 <script src="script.js"></script>
+<script src="feature-pack.js"></script>
+<script src="fun-upgrade.js"></script>
+
+<!-- MINDMATE FEATURE HUB -->
+<section id="featureHub" style="margin:24px 0">
+  <div class="panel" style="padding:24px">
+    <span class="eyebrow">MINDMATE EXPERIENCE</span>
+    <h2>More ways to connect, play & care 💜</h2>
+    <p>Designed for kids, young users, adults, seniors, families, caretakers and community organizations.</p>
+    <div class="music-grid" style="margin-top:16px">
+      <button onclick="openAIHelp()">🤖 AI Help Buddy</button>
+      <button onclick="openMusic()">🎵 Music & Memories</button>
+      <button onclick="openWellness()">🧘 Yoga & Wellness</button>
+      <button onclick="openHelpCenter()">❤️ I Need Help</button>
+      <button onclick="openFamilyReport()">📊 Family Report</button>
+      <button onclick="openCommunity('NGO')">🏢 NGO Community</button>
+      <button onclick="openCommunity('CARETAKER')">🧑‍⚕️ Caretaker Center</button>
+      <button onclick="openKidsZone()">🌈 Kids Zone</button>
+    </div>
+  </div>
+</section>
+
+<button onclick="openProfileEditor()" style="position:fixed;left:22px;bottom:22px;z-index:4000">✏️ Edit Profile</button>
+
+<!-- FINAL MINDMATE AGE & COMMUNITY EXPERIENCE -->
+<section class="age-zone-wrap" id="mindmateAgeZones">
+  <div class="panel">
+    <span class="eyebrow">CHOOSE YOUR EXPERIENCE</span>
+    <h2>Who is using MINDMATE today? 💜</h2>
+    <p>One platform, different experiences — children, young minds, adults and seniors can choose activities made for them.</p>
+    <div class="age-zone-grid">
+      <article class="age-zone" onclick="openAgeZone('children')"><div class="zone-icon">🧒</div><h3>Children</h3><p>Fun learning, colors, animals & mini games</p><span class="zone-orb"></span></article>
+      <article class="age-zone" onclick="openAgeZone('young')"><div class="zone-icon">🧑‍🎓</div><h3>Young Minds</h3><p>Focus, speed, challenges & music</p><span class="zone-orb"></span></article>
+      <article class="age-zone" onclick="openAgeZone('adults')"><div class="zone-icon">👨‍💼</div><h3>Adults</h3><p>Memory, wellness, relaxation & daily balance</p><span class="zone-orb"></span></article>
+      <article class="age-zone" onclick="openAgeZone('seniors')"><div class="zone-icon">👵</div><h3>Senior Care</h3><p>Gentle games, memories, music & care support</p><span class="zone-orb"></span></article>
+    </div>
+  </div>
+
+  <div class="feature-strip">
+    <div class="feature-tile"><b>🎵 Music & Bhajan</b><br><small>Calm sounds, devotional tones & nostalgic playlists</small><br><button class="primary" onclick="openMusic()">Open Music</button></div>
+    <div class="feature-tile"><b>🤖 MINDMATE Buddy</b><br><small>Ask questions by typing or speaking</small><br><button class="primary" onclick="openAIHelp()">Ask AI</button></div>
+    <div class="feature-tile"><b>🏢 NGO Connect</b><br><small>Discover community care partners & ratings</small><br><button class="primary" onclick="openNGODirectory()">Explore NGOs</button></div>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <span class="eyebrow">OUR TEAM</span><h2>BrainByte</h2>
+    <div class="team-grid">
+      <div class="team-member">👩‍💻<br><b>Komal Gupta</b><br><small>Team Member</small></div>
+      <div class="team-member">👨‍💻<br><b>Harsh Khandelwal</b><br><small>Team Member</small></div>
+      <div class="team-member">👩‍💻<br><b>Shalini Jangid</b><br><small>Team Member</small></div>
+      <div class="team-member">👩‍💻<br><b>Aarti Maretha</b><br><small>Team Member</small></div>
+      <div class="team-member">👨‍💻<br><b>Rohit Goyal</b><br><small>Team Member</small></div>
+      <div class="team-member">👨‍💻<br><b>Chandrashekhar</b><br><small>Team Member</small></div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <span class="eyebrow">PROJECT OWNERS</span>
+    <h3>Built with care by BrainByte</h3>
+    <p><b>Owners:</b> Komal Gupta & Harsh Khandelwal</p>
+  </div>
+</section>
 </body>
 </html>
